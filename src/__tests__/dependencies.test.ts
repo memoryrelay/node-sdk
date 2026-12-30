@@ -7,6 +7,9 @@ import { join } from 'path';
 const FLOORS = [
   // Pulled by axios, the SDK's only runtime dependency.
   { name: 'follow-redirects', min: '1.16.2', advisory: 'GHSA-mrwp-f3q8-3g9p' },
+  // The runtime dependency itself: a prototype-polluted unsubscribe crashes the
+  // process (high, fixed in 1.21.0); 1.22.0 also carries a medium fix.
+  { name: 'axios', min: '1.22.0', advisory: 'GHSA-6746-99mh-37fc' },
   // Development only (jest, eslint), but it runs on CI and contributor machines.
   { name: 'cross-spawn', min: '7.1.0', advisory: 'GHSA-ghv9-86vm-4v8m' },
 ];
